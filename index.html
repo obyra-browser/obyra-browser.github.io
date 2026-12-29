@@ -1,0 +1,745 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Obyra — Browser Windows yang cepat, ringan, dan tenang</title>
+  <meta name="description" content="Obyra adalah browser desktop native untuk Windows 10/11. Tab tidur otomatis, iklan dan pelacak diblokir, tampilan bisa diatur sesuka hati. Gratis diunduh, versi 1.0.0.">
+  <meta name="theme-color" content="#05060F">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:title" content="Obyra — Buka banyak hal. Tetap ringan, tetap tenang.">
+  <meta property="og:description" content="Browser Windows native dengan hibernasi tab otomatis, pemblokir iklan & pelacak, dan halaman awal yang bisa disesuaikan. Unduh gratis Obyra 1.0.0.">
+  <meta property="og:image" content="assets/img/og-cover.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" href="assets/img/icon-256.png" type="image/png">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/img/obyra-start.jpg" as="image" fetchpriority="high">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/main.js" defer></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Lewati ke konten utama</a>
+
+  <!-- Ikon SVG lokal -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false">
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M4 12h16m0 0-6-6m6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M20 12H4m0 0 6-6m-6 6 6 6"/></symbol>
+    <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v16m0 0 6-6m-6 6-6-6"/></symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="M12 20V4m0 0-6 6m6-6 6 6"/></symbol>
+    <symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m9 6 6 6-6 6"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24"><path d="M5 12h14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.5 3.5 5.5 3.5 9s-1 6.5-3.5 9c-2.5-2.5-3.5-5.5-3.5-9s1-6.5 3.5-9Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.8 3.2 8 7.5 9.5 4.3-1.5 7.5-4.7 7.5-9.5V6L12 3Z"/></symbol>
+    <symbol id="i-shield-check" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.8 3.2 8 7.5 9.5 4.3-1.5 7.5-4.7 7.5-9.5V6L12 3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5"/><path d="M8 10.5V7a4 4 0 0 1 8 0v3.5"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5 9-5Z"/><path d="m3 12.5 9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2.5"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/><circle cx="12" cy="19" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8M5 9.5V20h14V9.5M9.5 20v-6h5v6"/></symbol>
+    <symbol id="i-reload" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3M20 4.5V11h-6.5"/></symbol>
+    <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8L12 3ZM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16Z"/></symbol>
+    <symbol id="i-windows" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M3 4.7 10.4 3.6v8H3V4.7Zm8.4-1.2L21 2v9.6h-9.6V3.5ZM3 12.6h7.4v7.8L3 19.3v-6.7Zm8.4 0H21V22l-9.6-1.4v-8Z"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  </svg>
+
+  <!-- ===== HEADER ===== -->
+  <header class="site-header" id="siteHeader">
+    <div class="wrap nav-wrap">
+      <a class="brand" href="#top" aria-label="Obyra — kembali ke atas">
+        <img src="assets/img/icon-256.png" width="256" height="256" alt="">
+        <span class="brand-word">Obyra</span>
+      </a>
+      <nav class="nav" aria-label="Navigasi utama">
+        <a class="nav-link" href="#fitur">Fitur</a>
+        <a class="nav-link" href="#tampilan">Tampilan</a>
+        <a class="nav-link" href="#kendali">Kendali</a>
+        <a class="nav-link" href="#unduh">Unduhan</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="btn btn-primary btn-sm nav-cta" href="#unduh">
+          <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+          Unduh gratis
+        </a>
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Buka menu navigasi" aria-controls="mobileMenu" aria-expanded="false">
+          <svg class="icon icon-menu" aria-hidden="true"><use href="#i-menu"/></svg>
+          <svg class="icon icon-close" aria-hidden="true"><use href="#i-close"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" hidden>
+      <a href="#fitur">Fitur</a>
+      <a href="#tampilan">Tampilan</a>
+      <a href="#kendali">Kendali</a>
+      <a href="#unduh">Unduhan</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn btn-primary mobile-cta" href="#unduh">
+        <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+        Unduh Obyra 1.0.0
+      </a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===== HERO ===== -->
+    <section class="hero" aria-labelledby="heroTitle">
+      <div class="hero-bg" aria-hidden="true">
+        <div class="stars stars-a"></div>
+        <div class="stars stars-b"></div>
+        <div class="beams"></div>
+        <div class="hero-spot" id="heroSpot"></div>
+        <div class="grain"></div>
+      </div>
+
+      <div class="wrap">
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <p class="eyebrow" data-reveal><span class="eyebrow-dot"></span> Obyra 1.0 · Untuk Windows 10 &amp; 11</p>
+            <h1 class="hero-title" id="heroTitle" data-reveal data-reveal-delay="1">
+              Buka banyak hal.<br>
+              Tetap <em>ringan</em>,<br>
+              tetap <em>tenang.</em>
+            </h1>
+            <p class="hero-sub" data-reveal data-reveal-delay="2">
+              Obyra menidurkan tab yang tidak kamu pakai, menyaring iklan sebelum sampai, dan membiarkanmu menjelajah tanpa gangguan. Browser native untuk Windows yang tidak minta perhatian.
+            </p>
+            <div class="hero-actions" data-reveal data-reveal-delay="3">
+              <a class="btn btn-primary btn-lg" href="downloads/Obyra-Setup-1.0.0.exe" download data-download="installer">
+                <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg>
+                Unduh untuk Windows
+              </a>
+              <a class="btn btn-ghost btn-lg" href="#fitur">
+                Lihat fiturnya
+                <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              </a>
+            </div>
+            <p class="hero-meta" data-reveal data-reveal-delay="4">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> Windows 10/11 64-bit</span>
+              <i aria-hidden="true"></i>
+              <span>6,2 MB</span>
+              <i aria-hidden="true"></i>
+              <span>Gratis, tanpa akun</span>
+            </p>
+          </div>
+
+          <div class="hero-visual" id="heroVisual" data-reveal data-reveal-delay="2">
+            <div class="hero-glow" aria-hidden="true"></div>
+            <img class="hero-mark-ghost" src="assets/img/logo.png" width="512" height="512" alt="" aria-hidden="true">
+            <img class="hero-appicon" src="assets/img/icon-256.png" width="256" height="256" alt="" aria-hidden="true">
+
+            <figure class="shot" id="heroShot">
+              <div class="shot-inner">
+                <img src="assets/img/obyra-start.jpg" width="1920" height="1032" alt="Tangkapan layar Obyra: halaman Tab Baru dengan jam, kotak pencarian, dan pintasan situs favorit di atas wallpaper Orbita." fetchpriority="high" decoding="async">
+              </div>
+            </figure>
+
+            <div class="float-chip float-privacy" aria-hidden="true">
+              <span class="fp-ico"><svg class="icon"><use href="#i-shield-check"/></svg></span>
+              <span>Iklan &amp; pelacak diblokir</span>
+            </div>
+
+            <div class="float-card float-tabs" aria-hidden="true">
+              <div class="ft-head"><span>Tab di Obyra</span><span class="ft-count">5 terbuka</span></div>
+              <div class="ft-row is-live"><span class="ft-dot"></span><span>Tab Baru</span><span class="ft-zz">aktif</span></div>
+              <div class="ft-row"><span class="ft-dot ft-yt"></span><span>YouTube</span><span class="ft-eq"><i></i><i></i><i></i></span></div>
+              <div class="ft-row is-sleep"><span class="ft-dot"></span><span>GitHub</span><span class="ft-zz">zZ</span></div>
+              <div class="ft-row is-sleep"><span class="ft-dot"></span><span>Wikipedia</span><span class="ft-zz">zZ</span></div>
+              <div class="ft-row is-sleep"><span class="ft-dot"></span><span>detikcom</span><span class="ft-zz">zZ</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-facts" data-reveal>
+          <div class="fact"><strong>24 tab</strong><span>dalam satu jendela</span></div>
+          <div class="fact"><strong>6 mesin pencari</strong><span>dari Google sampai Startpage</span></div>
+          <div class="fact"><strong>12 bahasa</strong><span>antarmuka, termasuk Indonesia</span></div>
+          <div class="fact"><strong>8 wallpaper</strong><span>plus gambar pilihanmu sendiri</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FITUR ===== -->
+    <section class="section features-section" id="fitur" aria-labelledby="fiturTitle">
+      <div class="wrap">
+        <div class="sec-head" data-reveal>
+          <p class="kicker">Kenapa Obyra</p>
+          <h2 class="sec-title" id="fiturTitle">Dibuat untuk cara kamu <em>menjelajah.</em></h2>
+          <p class="lead">Tidak ada tab yang dibiarkan menghabiskan memori, tidak ada iklan yang ikut menentukan kecepatan. Obyra mengurus hal-hal yang tidak terlihat, supaya kamu bisa fokus ke halaman yang sedang dibuka.</p>
+        </div>
+
+        <div class="bento">
+          <!-- Hibernasi tab -->
+          <article class="bcard bcard-sleep" data-reveal>
+            <div class="bcard-copy">
+              <span class="bcard-tag">Hibernasi tab</span>
+              <h3>Tab yang tidak dipakai <em>ikut tidur.</em></h3>
+              <p>Hanya tab yang sedang aktif yang berjalan penuh. Sisanya ditidurkan otomatis dan langsung bangun saat diklik—kecuali YouTube, yang tetap diputar di latar belakang.</p>
+            </div>
+
+            <div class="sleep-demo" id="sleepDemo" aria-label="Contoh cara Obyra menidurkan tab">
+              <div class="demo-tabs" role="group" aria-label="Pilih tab untuk dicoba">
+                <button class="demo-tab is-active" type="button" data-tab="obyra" data-kind="normal" aria-pressed="true"><span class="tab-fav">O</span><span>Tab Baru</span><span class="tab-zz">zZ</span></button>
+                <button class="demo-tab is-yt" type="button" data-tab="yt" data-kind="yt" aria-pressed="false"><span class="tab-fav">▶</span><span>YouTube</span><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span></button>
+                <button class="demo-tab is-sleeping" type="button" data-tab="github" data-kind="normal" aria-pressed="false"><span class="tab-fav tab-fav-dark">G</span><span>GitHub</span><span class="tab-zz">zZ</span></button>
+                <button class="demo-tab is-sleeping" type="button" data-tab="wiki" data-kind="normal" aria-pressed="false"><span class="tab-fav tab-fav-w">W</span><span>Wikipedia</span><span class="tab-zz">zZ</span></button>
+                <button class="demo-tab is-sleeping" type="button" data-tab="news" data-kind="normal" aria-pressed="false"><span class="tab-fav tab-fav-d">d</span><span>detikcom</span><span class="tab-zz">zZ</span></button>
+              </div>
+              <div class="demo-stage" id="demoStage" data-view="obyra">
+                <div class="demo-info">
+                  <span class="demo-page-ico" id="demoIco">O</span>
+                  <div class="demo-info-copy">
+                    <strong id="demoTitle">Tab Baru</strong>
+                    <p id="demoDesc">Tab aktif berjalan penuh.</p>
+                  </div>
+                  <span class="demo-badge" id="demoBadge" data-state="active">Aktif</span>
+                </div>
+                <div class="demo-skel" aria-hidden="true"><i></i><i></i><i></i></div>
+              </div>
+              <p class="demo-caption">Klik salah satu tab. Tab biasa langsung tertidur saat ditinggalkan; YouTube tidak pernah ditidurkan.</p>
+            </div>
+          </article>
+
+          <!-- Blokir iklan -->
+          <article class="bcard bcard-ads" data-reveal data-reveal-delay="1">
+            <div class="bcard-copy">
+              <span class="bcard-tag">Blokir iklan &amp; pelacak</span>
+              <h3>Iklan disaring <em>sebelum sampai.</em></h3>
+              <p>Domain iklan dan pelacak umum diblokir di lapisan jaringan. Iklan YouTube dilewati, pelacakan ketat diaktifkan, dan koneksi HTTP dipaksa naik ke HTTPS.</p>
+            </div>
+            <div class="ad-stream" aria-hidden="true">
+              <div class="ad-row is-blocked"><span class="ad-ico">×</span><code>doubleclick.net</code><span class="ad-tag">403</span></div>
+              <div class="ad-row is-blocked"><span class="ad-ico">×</span><code>google-analytics.com</code><span class="ad-tag">403</span></div>
+              <div class="ad-row is-blocked"><span class="ad-ico">×</span><code>googletagmanager.com</code><span class="ad-tag">403</span></div>
+              <div class="ad-row is-blocked"><span class="ad-ico">×</span><code>taboola.com</code><span class="ad-tag">403</span></div>
+              <div class="ad-row is-allowed"><span class="ad-ico">✓</span><code>wikipedia.org</code><span class="ad-tag">OK</span></div>
+            </div>
+            <div class="ad-summary" aria-hidden="true"><span><strong>4 dari 5</strong> permintaan disaring</span><span class="ad-pill">Iklan YouTube dilewati</span></div>
+          </article>
+
+          <!-- Start page -->
+          <article class="bcard bcard-start" data-reveal>
+            <div class="start-visual" aria-hidden="true">
+              <div class="sv-clock">09:57</div>
+              <div class="sv-date">Selasa, 29 Desember 2026</div>
+              <div class="sv-brand"><img src="assets/img/logo.png" width="512" height="512" alt=""><span>Obyra</span></div>
+              <div class="sv-search"><svg class="icon"><use href="#i-search"/></svg><span>Telusuri web atau ketik alamat situs...</span><i><svg class="icon"><use href="#i-arrow-right"/></svg></i></div>
+              <div class="sv-favs"><span class="sv-fav sv-yt">▶</span><span class="sv-fav sv-g">G</span><span class="sv-fav sv-w">W</span><span class="sv-fav sv-d">d</span></div>
+            </div>
+            <div class="bcard-copy">
+              <span class="bcard-tag">Halaman awal lokal</span>
+              <h3>Mulai dari halaman yang <em>tenang.</em></h3>
+              <p>Jam, tanggal, pencarian, dan situs favorit dalam satu layar. Halaman awal Obyra tersimpan lokal, jadi tetap rapi meski koneksi sedang tidak ada.</p>
+            </div>
+          </article>
+
+          <!-- Privasi -->
+          <article class="bcard bcard-private" data-reveal data-reveal-delay="1">
+            <div class="bcard-copy">
+              <span class="bcard-tag">Privasi &amp; kendali</span>
+              <h3>Datamu tinggal <em>di perangkatmu.</em></h3>
+              <p>Riwayat, bookmark, pengaturan, dan daftar unduhan disimpan lokal. Aktifkan hapus data saat keluar, atau bersihkan semuanya kapan pun kamu mau.</p>
+            </div>
+            <div class="vault" aria-hidden="true">
+              <div class="vault-row"><svg class="icon"><use href="#i-star"/></svg><span>Bookmark</span><code>bookmarks.txt</code></div>
+              <div class="vault-row"><svg class="icon"><use href="#i-clock"/></svg><span>Riwayat</span><code>history.txt</code></div>
+              <div class="vault-row"><svg class="icon"><use href="#i-sliders"/></svg><span>Pengaturan</span><code>settings.ini</code></div>
+              <div class="vault-row vault-toggle"><svg class="icon"><use href="#i-shield-check"/></svg><span>Hapus data saat keluar</span><span class="toggle" aria-hidden="true"></span></div>
+            </div>
+          </article>
+
+          <!-- Tampilan -->
+          <article class="bcard bcard-themes" data-reveal data-reveal-delay="2">
+            <div class="bcard-copy">
+              <span class="bcard-tag">Tampilan</span>
+              <h3>Suasana yang bisa diganti <em>dalam sekejap.</em></h3>
+              <p>Mode gelap, terang, atau ikuti sistem. Pilih dari enam warna aksen, delapan wallpaper bawaan, atau pakai gambarmu sendiri.</p>
+            </div>
+            <div class="theme-stack" aria-hidden="true">
+              <div class="ts-card ts-c1"><span></span></div>
+              <div class="ts-card ts-c2"><span></span></div>
+              <div class="ts-card ts-c3"><span></span></div>
+            </div>
+            <a class="text-link" href="#tampilan">Coba kustomisasi tampilan <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"/></svg></a>
+          </article>
+        </div>
+
+        <div class="extras" data-reveal>
+          <div class="extra">
+            <span class="extra-num">01</span>
+            <div><h4>6 mesin pencari</h4><p>Google, Bing, DuckDuckGo, Brave Search, Ecosia, atau Startpage. Ganti kapan saja dari Pengaturan.</p></div>
+          </div>
+          <div class="extra">
+            <span class="extra-num">02</span>
+            <div><h4>Ekstensi WebExtension</h4><p>Muat ekstensi dari folder berisi <code>manifest.json</code>, lalu aktifkan atau nonaktifkan sesuai kebutuhan.</p></div>
+          </div>
+          <div class="extra">
+            <span class="extra-num">03</span>
+            <div><h4>Riwayat &amp; unduhan rapi</h4><p>Halaman internal <code>obyra://history</code> dan <code>obyra://downloads</code> dengan pencarian, progres, dan pengelompokan waktu.</p></div>
+          </div>
+          <div class="extra">
+            <span class="extra-num">04</span>
+            <div><h4>Batas memori</h4><p>Atur plafon dari 500 MB sampai 2 GB. Saat terlewati, tab nonaktif ditidurkan dan memori dipangkas.</p></div>
+          </div>
+          <div class="extra">
+            <span class="extra-num">05</span>
+            <div><h4>12 bahasa antarmuka</h4><p>Indonesia, English, Español, Português, Français, Deutsch, Italiano, Русский, 日本語, 简体中文, 한국어, Türkçe.</p></div>
+          </div>
+          <div class="extra">
+            <span class="extra-num">06</span>
+            <div><h4>DNS-over-HTTPS</h4><p>Pilih Cloudflare, Google, Quad9, OpenDNS, AdGuard, atau DNS sistem—langsung dari Pengaturan.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== TAMPILAN ===== -->
+    <section class="section theme-section" id="tampilan" aria-labelledby="tampilanTitle">
+      <div class="wrap">
+        <div class="theme-panel" data-reveal>
+          <div class="theme-controls">
+            <p class="kicker">Tampilan</p>
+            <h2 class="sec-title" id="tampilanTitle">Pilih suasananya.<br><em>Obyra menyesuaikan.</em></h2>
+            <p class="lead">Wallpaper, warna aksen, dan mode warna bisa diganti tanpa mengulang penyiapan. Coba sendiri di pratinjau sebelah.</p>
+
+            <div class="control-block">
+              <div class="control-head"><span class="sub-label">Wallpaper</span><span class="control-value" id="wpValue">Orbita</span></div>
+              <div class="wp-grid" role="group" aria-label="Pilih wallpaper">
+                <button class="wp-btn" type="button" data-wallpaper="orbit" data-name="Orbita" style="background-image:url('assets/img/wallpapers/thumbs/orbit.jpg')" aria-pressed="true" aria-label="Wallpaper Orbita"><span class="wp-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                <button class="wp-btn" type="button" data-wallpaper="nebula" data-name="Nebula" style="background-image:url('assets/img/wallpapers/thumbs/nebula.jpg')" aria-pressed="false" aria-label="Wallpaper Nebula"><span class="wp-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                <button class="wp-btn" type="button" data-wallpaper="galaxy" data-name="Galaksi" style="background-image:url('assets/img/wallpapers/thumbs/galaxy.jpg')" aria-pressed="false" aria-label="Wallpaper Galaksi"><span class="wp-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                <button class="wp-btn" type="button" data-wallpaper="blackhole" data-name="Lubang Hitam" style="background-image:url('assets/img/wallpapers/thumbs/blackhole.jpg')" aria-pressed="false" aria-label="Wallpaper Lubang Hitam"><span class="wp-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                <button class="wp-btn" type="button" data-wallpaper="milkyway" data-name="Bima Sakti" style="background-image:url('assets/img/wallpapers/thumbs/milkyway.jpg')" aria-pressed="false" aria-label="Wallpaper Bima Sakti"><span class="wp-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                <button class="wp-btn" type="button" data-wallpaper="supernova" data-name="Supernova" style="background-image:url('assets/img/wallpapers/thumbs/supernova.jpg')" aria-pressed="false" aria-label="Wallpaper Supernova"><span class="wp-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                <button class="wp-btn" type="button" data-wallpaper="meteor" data-name="Meteor" style="background-image:url('assets/img/wallpapers/thumbs/meteor.jpg')" aria-pressed="false" aria-label="Wallpaper Meteor"><span class="wp-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+                <button class="wp-btn" type="button" data-wallpaper="neonpeak" data-name="Puncak Neon" style="background-image:url('assets/img/wallpapers/thumbs/neonpeak.jpg')" aria-pressed="false" aria-label="Wallpaper Puncak Neon"><span class="wp-check"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></span></button>
+              </div>
+            </div>
+
+            <div class="control-row">
+              <div class="control-block">
+                <div class="control-head"><span class="sub-label">Warna aksen</span><span class="control-value" id="accentValue">Violet</span></div>
+                <div class="swatches" role="group" aria-label="Pilih warna aksen">
+                  <button class="swatch" type="button" data-accent="violet" data-name="Violet" style="--sw:linear-gradient(135deg,#5b7dff,#8a63ff)" aria-pressed="true" aria-label="Violet"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+                  <button class="swatch" type="button" data-accent="blue" data-name="Biru" style="--sw:linear-gradient(135deg,#1fb5ff,#3f7bff)" aria-pressed="false" aria-label="Biru"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+                  <button class="swatch" type="button" data-accent="emerald" data-name="Zamrud" style="--sw:linear-gradient(135deg,#1fd6a0,#0f9f8f)" aria-pressed="false" aria-label="Zamrud"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+                  <button class="swatch" type="button" data-accent="amber" data-name="Oranye" style="--sw:linear-gradient(135deg,#ffb648,#ff7a45)" aria-pressed="false" aria-label="Oranye"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+                  <button class="swatch" type="button" data-accent="rose" data-name="Mawar" style="--sw:linear-gradient(135deg,#ff5fa8,#e0408c)" aria-pressed="false" aria-label="Mawar"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+                  <button class="swatch" type="button" data-accent="graphite" data-name="Grafit" style="--sw:linear-gradient(135deg,#d9e1f2,#94a3c4)" aria-pressed="false" aria-label="Grafit"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg></button>
+                </div>
+              </div>
+              <div class="control-block">
+                <div class="control-head"><span class="sub-label">Mode warna</span><span class="control-value" id="modeValue">Gelap</span></div>
+                <div class="mode-seg" role="group" aria-label="Pilih mode warna">
+                  <button type="button" data-mode="dark" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-moon"/></svg>Gelap</button>
+                  <button type="button" data-mode="light" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sun"/></svg>Terang</button>
+                  <button type="button" data-mode="system" aria-pressed="false">Sistem</button>
+                </div>
+              </div>
+            </div>
+
+            <p class="theme-note"><svg class="icon" aria-hidden="true"><use href="#i-sparkle"/></svg> <span>Pilihan tersimpan otomatis di <code>settings.ini</code>. Wallpaper dari gambarmu sendiri juga didukung.</span></p>
+          </div>
+
+          <div class="theme-preview-wrap">
+            <div class="theme-preview" id="themePreview" data-mode="dark" data-accent="violet">
+              <div class="tp-titlebar">
+                <img src="assets/img/icon-256.png" width="256" height="256" alt="">
+                <span class="tp-title">Tab Baru - Obyra</span>
+                <div class="tp-win" aria-hidden="true"><span>─</span><span>□</span><span>✕</span></div>
+              </div>
+              <div class="tp-tabbar" aria-hidden="true">
+                <div class="tp-tab"><svg class="icon"><use href="#i-globe"/></svg><span>Tab Baru</span><span class="tp-tabx">×</span></div>
+                <span class="tp-add">+</span>
+              </div>
+              <div class="tp-toolbar" aria-hidden="true">
+                <span class="tp-ico"><svg class="icon"><use href="#i-arrow-left"/></svg></span>
+                <span class="tp-ico is-dim"><svg class="icon"><use href="#i-arrow-right"/></svg></span>
+                <span class="tp-ico"><svg class="icon"><use href="#i-reload"/></svg></span>
+                <span class="tp-ico"><svg class="icon"><use href="#i-home"/></svg></span>
+                <div class="tp-url"><svg class="icon"><use href="#i-globe"/></svg><span>Telusuri atau ketik URL</span><svg class="icon tp-star"><use href="#i-star"/></svg></div>
+                <span class="tp-ico"><svg class="icon"><use href="#i-more"/></svg></span>
+              </div>
+              <div class="tp-bookmarks" aria-hidden="true">
+                <span class="tp-bm-item"><i class="fav fav-yt"></i>YouTube</span>
+                <span class="tp-bm-item"><i class="fav fav-g">G</i>Google</span>
+                <span class="tp-bm-item"><i class="fav fav-w">W</i>Wikipedia</span>
+                <span class="tp-bm-item"><i class="fav fav-d">d</i><span class="tp-bm-cut">detikcom - Informasi...</span></span>
+              </div>
+              <div class="tp-page">
+                <img class="tp-bg" id="tpBg" src="assets/img/wallpapers/orbit.jpg" width="1600" height="900" alt="">
+                <div class="tp-overlay" aria-hidden="true"></div>
+                <div class="tp-content">
+                  <div class="tp-clock" id="tpClock">09:57</div>
+                  <div class="tp-date" id="tpDate">Selasa, 29 Desember 2026</div>
+                  <div class="tp-brand"><img src="assets/img/logo.png" width="512" height="512" alt=""><span>Obyra</span></div>
+                  <div class="tp-tagline">Jelajahi internet dengan cepat, ringan, dan rapi.</div>
+                  <div class="tp-search"><svg class="icon"><use href="#i-search"/></svg><span>Telusuri web atau ketik alamat situs...</span><span class="tp-go"><svg class="icon"><use href="#i-arrow-right"/></svg></span></div>
+                  <div class="tp-favs">
+                    <span class="tp-fav"><i class="fav fav-yt"></i><small>YouTube</small></span>
+                    <span class="tp-fav"><i class="fav fav-g">G</i><small>Google</small></span>
+                    <span class="tp-fav"><i class="fav fav-w">W</i><small>Wikipedia</small></span>
+                    <span class="tp-fav"><i class="fav fav-d">d</i><small>detikcom</small></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="preview-caption"><span class="live-dot" aria-hidden="true"></span> Pratinjau langsung · <span id="previewSummary">Orbita · Violet · Gelap</span></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== KENDALI ===== -->
+    <section class="section control-section" id="kendali" aria-labelledby="kendaliTitle">
+      <div class="wrap">
+        <div class="sec-head center" data-reveal>
+          <p class="kicker">Kendali di balik layar</p>
+          <h2 class="sec-title" id="kendaliTitle">Cepat bukan satu-satunya hal <em>yang kami pikirkan.</em></h2>
+          <p class="lead">Privasi, performa, ekstensi, bahasa, dan DNS semuanya bisa diatur dari satu tempat. Tidak perlu file konfigurasi yang rumit—kecuali kalau kamu memang suka.</p>
+        </div>
+
+        <div class="control-shell" data-reveal>
+          <div class="control-tabs" role="tablist" aria-label="Kategori pengaturan Obyra" aria-orientation="vertical">
+            <button class="ctab" type="button" id="ctab-privacy" role="tab" aria-selected="true" aria-controls="cpanel-privacy" tabindex="0">
+              <span class="ctab-ico"><svg class="icon" aria-hidden="true"><use href="#i-shield-check"/></svg></span>
+              <span class="ctab-copy"><strong>Privasi &amp; keamanan</strong><small>Blokir, HTTPS, hapus data</small></span>
+              <svg class="icon ctab-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </button>
+            <button class="ctab" type="button" id="ctab-performance" role="tab" aria-selected="false" aria-controls="cpanel-performance" tabindex="-1">
+              <span class="ctab-ico"><svg class="icon" aria-hidden="true"><use href="#i-zap"/></svg></span>
+              <span class="ctab-copy"><strong>Performa</strong><small>Batas memori &amp; hibernasi</small></span>
+              <svg class="icon ctab-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </button>
+            <button class="ctab" type="button" id="ctab-extensions" role="tab" aria-selected="false" aria-controls="cpanel-extensions" tabindex="-1">
+              <span class="ctab-ico"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></span>
+              <span class="ctab-copy"><strong>Ekstensi</strong><small>Bawaan &amp; WebExtension</small></span>
+              <svg class="icon ctab-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </button>
+            <button class="ctab" type="button" id="ctab-search" role="tab" aria-selected="false" aria-controls="cpanel-search" tabindex="-1">
+              <span class="ctab-ico"><svg class="icon" aria-hidden="true"><use href="#i-globe"/></svg></span>
+              <span class="ctab-copy"><strong>Pencarian &amp; bahasa</strong><small>6 mesin, 12 bahasa</small></span>
+              <svg class="icon ctab-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </button>
+            <button class="ctab" type="button" id="ctab-dns" role="tab" aria-selected="false" aria-controls="cpanel-dns" tabindex="-1">
+              <span class="ctab-ico"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg></span>
+              <span class="ctab-copy"><strong>DNS</strong><small>DNS-over-HTTPS</small></span>
+              <svg class="icon ctab-arrow" aria-hidden="true"><use href="#i-chevron-right"/></svg>
+            </button>
+          </div>
+
+          <div class="control-panels">
+            <!-- Privasi -->
+            <div class="cpanel is-active" id="cpanel-privacy" role="tabpanel" aria-labelledby="ctab-privacy" tabindex="0">
+              <div class="cpanel-head">
+                <p class="cpanel-tag"><span></span> Pengaturan → Privasi</p>
+                <h3>Batas privasi yang tegas, bukan opsional.</h3>
+                <p>Obyra memblokir iklan dan pelacak di lapisan jaringan, bukan sekadar menyembunyikannya. Kamu tetap pegang kendali penuh atas data yang tersimpan.</p>
+              </div>
+              <div class="mock-list" aria-hidden="true">
+                <div class="mock-row"><div><strong>Blokir iklan &amp; pelacak</strong><span>Domain iklan dan pelacak umum mendapat respons HTTP 403.</span></div><span class="toggle is-on"></span></div>
+                <div class="mock-row"><div><strong>Paksa koneksi HTTPS</strong><span>Tautan <code>http://</code> dialihkan ke <code>https://</code> sebelum halaman dimuat.</span></div><span class="toggle is-on"></span></div>
+                <div class="mock-row"><div><strong>Hapus data saat keluar</strong><span>Cookie, cache, dan penyimpanan situs dibersihkan setiap Obyra ditutup.</span></div><span class="toggle"></span></div>
+                <div class="mock-row"><div><strong>Hapus data penjelajahan</strong><span>Bersihkan cookie, cache, Cache Storage, IndexedDB, dan Local Storage sekarang juga.</span></div><span class="mock-chip">Bersihkan</span></div>
+              </div>
+              <p class="panel-foot"><span class="pulse-dot" aria-hidden="true"></span> Perubahan langsung diterapkan dan disimpan ke <code>settings.ini</code>.</p>
+            </div>
+
+            <!-- Performa -->
+            <div class="cpanel" id="cpanel-performance" role="tabpanel" aria-labelledby="ctab-performance" tabindex="0" hidden>
+              <div class="cpanel-head">
+                <p class="cpanel-tag"><span></span> Pengaturan → Performa</p>
+                <h3>Tetap ringan, bahkan saat tab menumpuk.</h3>
+                <p>Atur batas memori sesuai kebiasaanmu. Saat pemakaian melewati batas, Obyra memangkas working set dan menidurkan tab nonaktif—tab yang sedang kamu buka tidak pernah diganggu.</p>
+              </div>
+              <div class="mem-card" aria-hidden="true">
+                <div class="mem-top"><span>Batas memori</span><strong>1,5 GB</strong></div>
+                <div class="mem-chips">
+                  <span class="mem-chip">Nonaktif</span><span class="mem-chip">500 MB</span><span class="mem-chip">800 MB</span><span class="mem-chip is-on">1,5 GB</span><span class="mem-chip">2 GB</span>
+                </div>
+                <div class="mem-meter"><span></span></div>
+                <div class="mem-scale"><span>0</span><span>500 MB</span><span>1,5 GB</span><span>2 GB</span></div>
+              </div>
+              <div class="mini-facts">
+                <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Hibernasi tab berjalan otomatis, bahkan saat batas memori Nonaktif.</span></div>
+                <div><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg><span>Memori diperiksa setiap 4 detik; tab aktif tidak pernah ditangguhkan.</span></div>
+              </div>
+              <p class="panel-foot"><span class="pulse-dot" aria-hidden="true"></span> Ilustrasi pilihan batas memori. Bawaan Obyra: Nonaktif.</p>
+            </div>
+
+            <!-- Ekstensi -->
+            <div class="cpanel" id="cpanel-extensions" role="tabpanel" aria-labelledby="ctab-extensions" tabindex="0" hidden>
+              <div class="cpanel-head">
+                <p class="cpanel-tag"><span></span> Pengaturan → Ekstensi</p>
+                <h3>Tambahkan kemampuan, tanpa ganti browser.</h3>
+                <p>Empat ekstensi bawaan sudah siap dipakai. Butuh lebih? Muat ekstensi WebExtension dari folder di komputermu, lalu atur sendiri mana yang aktif.</p>
+              </div>
+              <div class="ext-grid" aria-hidden="true">
+                <div class="ext-item"><span class="ext-ico"><svg class="icon"><use href="#i-shield-check"/></svg></span><div><strong>Blokir iklan &amp; pelacak</strong><small>Domain iklan &amp; skrip pelacak</small></div><span class="toggle is-on"></span></div>
+                <div class="ext-item"><span class="ext-ico"><svg class="icon"><use href="#i-lock"/></svg></span><div><strong>Paksa HTTPS</strong><small>Alihkan http:// ke https://</small></div><span class="toggle is-on"></span></div>
+                <div class="ext-item"><span class="ext-ico"><svg class="icon"><use href="#i-grid"/></svg></span><div><strong>Blokir gambar</strong><small>Hemat data saat perlu</small></div><span class="toggle"></span></div>
+                <div class="ext-item"><span class="ext-ico"><svg class="icon"><use href="#i-layers"/></svg></span><div><strong>Blokir media</strong><small>Hentikan video &amp; audio otomatis</small></div><span class="toggle"></span></div>
+              </div>
+              <div class="ext-add" aria-hidden="true"><span><svg class="icon"><use href="#i-plus"/></svg></span><div><strong>+ Tambah ekstensi</strong><small>Pilih folder yang berisi <code>manifest.json</code>. Ekstensi dimuat langsung dari folder tersebut.</small></div></div>
+              <p class="panel-foot"><span class="pulse-dot" aria-hidden="true"></span> Daftar ekstensi dikelola oleh profil WebView2 di perangkatmu.</p>
+            </div>
+
+            <!-- Pencarian & bahasa -->
+            <div class="cpanel" id="cpanel-search" role="tabpanel" aria-labelledby="ctab-search" tabindex="0" hidden>
+              <div class="cpanel-head">
+                <p class="cpanel-tag"><span></span> Pengaturan → Pencarian &amp; Bahasa</p>
+                <h3>Carimu, bahasamu.</h3>
+                <p>Ketik kata kunci di address bar dan Obyra akan mencarinya lewat mesin pilihanmu. Seluruh antarmuka—termasuk wizard penyiapan—tersedia dalam 12 bahasa.</p>
+              </div>
+              <p class="sub-label">Mesin pencari</p>
+              <div class="engine-cloud" aria-hidden="true">
+                <span class="is-on">Google</span><span>Bing</span><span>DuckDuckGo</span><span>Brave Search</span><span>Ecosia</span><span>Startpage</span>
+              </div>
+              <p class="sub-label">Bahasa antarmuka</p>
+              <div class="lang-cloud" aria-hidden="true">
+                <span class="is-on">Bahasa Indonesia</span><span>English</span><span>Español</span><span>Português</span><span>Français</span><span>Deutsch</span><span>Italiano</span><span>Русский</span><span>日本語</span><span>简体中文</span><span>한국어</span><span>Türkçe</span>
+              </div>
+              <p class="panel-foot"><span class="pulse-dot" aria-hidden="true"></span> Bahasa juga bisa diganti kapan saja lewat Pengaturan → Bahasa.</p>
+            </div>
+
+            <!-- DNS -->
+            <div class="cpanel" id="cpanel-dns" role="tabpanel" aria-labelledby="ctab-dns" tabindex="0" hidden>
+              <div class="cpanel-head">
+                <p class="cpanel-tag"><span></span> Pengaturan → DNS</p>
+                <h3>Jalur koneksi yang bisa kamu pilih.</h3>
+                <p>Gunakan DNS sistem Windows atau penyedia DNS-over-HTTPS tepercaya. Obyra memaksa WebView2 memakai penyedia pilihanmu, jadi kueri nama domain tidak lewat jalur yang tidak kamu kenal.</p>
+              </div>
+              <div class="dns-list" aria-hidden="true">
+                <div class="dns-row is-on"><span class="dns-dot"></span><span>Sistem</span><span class="dns-badge">Bawaan Windows</span></div>
+                <div class="dns-row"><span class="dns-dot"></span><span>Cloudflare</span><span class="dns-badge">DoH</span></div>
+                <div class="dns-row"><span class="dns-dot"></span><span>Google</span><span class="dns-badge">DoH</span></div>
+                <div class="dns-row"><span class="dns-dot"></span><span>Quad9</span><span class="dns-badge">DoH</span></div>
+                <div class="dns-row"><span class="dns-dot"></span><span>OpenDNS</span><span class="dns-badge">DoH</span></div>
+                <div class="dns-row"><span class="dns-dot"></span><span>AdGuard</span><span class="dns-badge">DoH</span></div>
+              </div>
+              <p class="panel-foot"><span class="pulse-dot" aria-hidden="true"></span> Pilihan selain Sistem berlaku setelah Obyra dimulai ulang.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== UNDUHAN ===== -->
+    <section class="section download-section" id="unduh" aria-labelledby="unduhTitle">
+      <div class="wrap">
+        <div class="download-card" data-reveal>
+          <img class="dl-glyph" src="assets/img/icon-256.png" width="256" height="256" alt="" aria-hidden="true">
+          <div class="dl-main">
+            <p class="kicker">Unduh Obyra 1.0.0</p>
+            <h2 class="sec-title" id="unduhTitle">Siap menjelajah <em>lebih ringan?</em></h2>
+            <p class="dl-lead">Pilih installer untuk pemasangan penuh di komputer ini, atau versi portabel kalau ingin mencoba tanpa memasang apa pun.</p>
+
+            <div class="dl-actions">
+              <a class="btn btn-win btn-xl" href="downloads/Obyra-Setup-1.0.0.exe" download data-download="installer" data-file="Obyra-Setup-1.0.0.exe" data-size="6,2 MB">
+                <span class="dl-ico"><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></span>
+                <span class="dl-btn-copy"><small>Installer sistem · semua pengguna</small><strong>Unduh untuk Windows</strong></span>
+                <span class="dl-size">6,2 MB</span>
+              </a>
+              <a class="btn btn-zip btn-xl" href="downloads/Obyra-Portable-1.0.0.zip" download data-download="portable" data-file="Obyra-Portable-1.0.0.zip" data-size="2,9 MB">
+                <span class="dl-ico"><svg class="icon" aria-hidden="true"><use href="#i-layers"/></svg></span>
+                <span class="dl-btn-copy"><small>Tanpa pemasangan</small><strong>Versi portabel</strong></span>
+                <span class="dl-size">2,9 MB</span>
+              </a>
+            </div>
+
+            <p class="dl-req">
+              <span><svg class="icon" aria-hidden="true"><use href="#i-windows"/></svg> Windows 10/11 64-bit</span>
+              <i aria-hidden="true"></i>
+              <span>WebView2 Runtime</span>
+              <i aria-hidden="true"></i>
+              <span>±10 MB ruang disk</span>
+            </p>
+
+            <ol class="dl-steps">
+              <li>
+                <span>1</span>
+                <div><strong>Jalankan installer</strong><p>Klik dua kali <code>Obyra-Setup-1.0.0.exe</code>, lalu setujui permintaan izin Administrator.</p></div>
+              </li>
+              <li>
+                <span>2</span>
+                <div><strong>Selesai terpasang</strong><p>Obyra masuk ke <code>Program Files\Obyra</code> dengan pintasan Desktop dan Start Menu.</p></div>
+              </li>
+              <li>
+                <span>3</span>
+                <div><strong>Atur sesuai selera</strong><p>Selesaikan wizard penyiapan: bahasa, tampilan, mesin pencari, dan privasi.</p></div>
+              </li>
+            </ol>
+          </div>
+
+          <aside class="dl-side" aria-label="Detail rilis Obyra 1.0.0">
+            <div class="spec-card">
+              <div class="spec-head"><span class="spec-badge">Rilis 1.0</span><span class="spec-ver">v1.0.0</span></div>
+              <dl class="spec-list">
+                <div><dt>Tanggal rilis</dt><dd>29 Desember 2026</dd></div>
+                <div><dt>Platform</dt><dd>Windows 10 &amp; 11 · 64-bit</dd></div>
+                <div><dt>Ukuran installer</dt><dd>6,2 MB <span>6.171.136 byte</span></dd></div>
+                <div><dt>Mesin</dt><dd>C++ native + Edge WebView2</dd></div>
+                <div><dt>Akun</dt><dd>Tidak diperlukan</dd></div>
+                <div><dt>Harga</dt><dd>Gratis</dd></div>
+              </dl>
+              <div class="hash-box">
+                <div class="hash-head">
+                  <span>SHA-256 installer</span>
+                  <button class="copy-btn" id="copyHash" type="button" data-hash="7cd2c096ec10d34cefe17f4c3dcb474a3da9d0ab448d9c9de48a80aca224c42f" aria-label="Salin checksum SHA-256 installer">
+                    <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span id="copyHashLabel">Salin</span>
+                  </button>
+                </div>
+                <code id="hashText">7cd2c096ec10d34cefe17f4c3dcb474a3da9d0ab448d9c9de48a80aca224c42f</code>
+              </div>
+              <div class="spec-links">
+                <a href="downloads/SHA256SUMS.txt" download>Semua checksum <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+                <a href="downloads/PANDUAN.txt" download>Panduan singkat <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg></a>
+              </div>
+            </div>
+            <p class="dl-note"><svg class="icon" aria-hidden="true"><use href="#i-lock"/></svg> Diunduh langsung dari situs ini. Tanpa pihak ketiga, tanpa pelacak.</p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section faq-section" id="faq" aria-labelledby="faqTitle">
+      <div class="wrap faq-grid">
+        <div class="faq-intro" data-reveal>
+          <p class="kicker">Tanya jawab</p>
+          <h2 class="sec-title" id="faqTitle">Masih ada yang <em>ingin diketahui?</em></h2>
+          <p class="lead">Jawaban singkat untuk pertanyaan yang paling sering muncul sebelum memasang Obyra.</p>
+          <div class="faq-aside">
+            <img src="assets/img/icon-256.png" width="256" height="256" alt="" aria-hidden="true">
+            <div><strong>Obyra 1.0.0</strong><span>Windows 10/11 64-bit · 6,2 MB</span></div>
+            <a class="btn btn-primary btn-sm" href="downloads/Obyra-Setup-1.0.0.exe" download data-download="installer" data-file="Obyra-Setup-1.0.0.exe" data-size="6,2 MB">Unduh sekarang</a>
+          </div>
+        </div>
+
+        <div class="faq-list" data-reveal data-reveal-delay="1">
+          <details name="faq" open>
+            <summary><span>Apakah Obyra gratis?</span><span class="faq-ico" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p>Ya. Obyra bisa diunduh dan dipakai gratis, tanpa langganan dan tanpa akun Obyra. Versi 1.0.0 adalah rilis pertama dengan seluruh fitur yang disebut di halaman ini.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>Apakah data saya dikirim ke server Obyra?</span><span class="faq-ico" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p>Tidak. Bookmark, riwayat, pengaturan, dan daftar unduhan disimpan di profil lokal di komputermu. Obyra tidak punya server akun atau analitik. Tentu saja, situs web yang kamu buka tetap terhubung ke internet seperti biasa.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>Apa bedanya installer dan versi portabel?</span><span class="faq-ico" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p>Installer sistem memasang Obyra untuk semua pengguna di <code>Program Files\Obyra</code>, membuat pintasan, dan mendaftarkan uninstaller. Versi portabel berupa zip: ekstrak, lalu jalankan <code>Obyra.exe</code>—tidak ada yang dipasang, tapi profil dan pengaturan tetap tersimpan di folder pengguna Windows.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>Apakah bisa dipakai di Windows 10?</span><span class="faq-ico" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p>Bisa, selama Windows 10/11 64-bit dan <strong>Microsoft Edge WebView2 Runtime</strong> tersedia. Windows 11 biasanya sudah menyertakannya; di Windows 10, runtime bisa dipasang gratis dari situs resmi Microsoft. Obyra akan menampilkan pesan yang jelas jika runtime belum ada.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>Bisakah memakai ekstensi tambahan?</span><span class="faq-ico" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p>Bisa. Buka <strong>Pengaturan → Ekstensi → + Tambah ekstensi</strong>, lalu pilih folder ekstensi WebExtension yang berisi <code>manifest.json</code>. Ekstensi dimuat langsung dari folder itu, jadi jangan pindahkan atau hapus foldernya selama masih dipakai. Obyra belum menyediakan toko ekstensi bawaan.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>Bagaimana cara menghapus Obyra?</span><span class="faq-ico" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p>Jika dipasang lewat installer, buka <strong>Pengaturan Windows → Aplikasi → Aplikasi terpasang → Obyra → Hapus instalasi</strong>, atau jalankan <code>uninstall.exe</code> di folder pemasangan. Untuk versi portabel, cukup hapus foldernya. Data profil di <code>%LOCALAPPDATA%\Obyra</code> bisa dihapus manual kapan pun.</p></div>
+          </details>
+          <details name="faq">
+            <summary><span>Apakah tersedia untuk macOS atau Linux?</span><span class="faq-ico" aria-hidden="true"><svg class="icon"><use href="#i-plus"/></svg></span></summary>
+            <div class="faq-body"><p>Belum. Obyra 1.0.0 khusus untuk Windows 10/11 64-bit karena dibangun dengan C++ native Win32 dan memakai mesin Microsoft Edge WebView2.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <a class="brand" href="#top" aria-label="Obyra — kembali ke atas">
+              <img src="assets/img/icon-256.png" width="256" height="256" alt="">
+              <span class="brand-word">Obyra</span>
+            </a>
+            <p>Browser Windows yang cepat, ringan, dan tenang. Dibuat oleh J&amp;J.</p>
+            <a class="btn btn-ghost btn-sm" href="downloads/Obyra-Setup-1.0.0.exe" download data-download="installer" data-file="Obyra-Setup-1.0.0.exe" data-size="6,2 MB">
+              <svg class="icon" aria-hidden="true"><use href="#i-download"/></svg> Unduh Obyra 1.0.0
+            </a>
+          </div>
+          <div class="footer-cols">
+            <div>
+              <h3>Jelajahi</h3>
+              <a href="#fitur">Fitur</a>
+              <a href="#tampilan">Tampilan</a>
+              <a href="#kendali">Kendali</a>
+              <a href="#unduh">Unduhan</a>
+              <a href="#faq">FAQ</a>
+            </div>
+            <div>
+              <h3>Berkas</h3>
+              <a href="downloads/Obyra-Setup-1.0.0.exe" download>Installer 1.0.0</a>
+              <a href="downloads/Obyra-Portable-1.0.0.zip" download>Versi portabel</a>
+              <a href="downloads/PANDUAN.txt" download>Panduan pemasangan</a>
+              <a href="downloads/SHA256SUMS.txt" download>Checksum SHA-256</a>
+            </div>
+            <div>
+              <h3>Rilis</h3>
+              <span>Versi 1.0.0</span>
+              <span>29 Desember 2026</span>
+              <span>Windows 10/11 · 64-bit</span>
+              <span>C++ native + WebView2</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="footer-mark" aria-hidden="true">
+          <svg viewBox="0 0 1200 210" role="presentation" focusable="false">
+            <defs>
+              <linearGradient id="wmGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#2fe0ff"/>
+                <stop offset="0.35" stop-color="#5d8bff"/>
+                <stop offset="0.68" stop-color="#a766ff"/>
+                <stop offset="1" stop-color="#ff3fae"/>
+              </linearGradient>
+            </defs>
+            <text x="600" y="172" text-anchor="middle">OBYRA</text>
+          </svg>
+        </div>
+
+        <div class="footer-bottom">
+          <span>© <span id="year">2026</span> Obyra · Dibuat oleh J&amp;J</span>
+          <span class="footer-note">Situs ini tanpa pelacak dan tanpa iklan.</span>
+          <a href="#top">Kembali ke atas <svg class="icon" aria-hidden="true"><use href="#i-arrow-up"/></svg></a>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Notifikasi unduhan -->
+  <div class="toast" id="dlToast" role="status" aria-live="polite">
+    <span class="toast-ico" aria-hidden="true"><svg class="icon"><use href="#i-check"/></svg></span>
+    <div class="toast-copy">
+      <strong id="toastTitle">Unduhan dimulai</strong>
+      <span id="toastText">Obyra-Setup-1.0.0.exe · 6,2 MB</span>
+    </div>
+    <button class="toast-close" id="toastClose" type="button" aria-label="Tutup notifikasi"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+  </div>
+</body>
+</html>
