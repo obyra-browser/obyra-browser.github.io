@@ -1,0 +1,120 @@
+OBYRA 1.0.0 - PANDUAN SINGKAT
+=============================
+Browser desktop untuk Windows 10/11 64-bit.
+Situs unduhan: buka index.html di folder proyek ini.
+
+ISI FOLDER INI
+--------------
+  Obyra-Setup-1.0.0.exe     Installer sistem (semua pengguna)   6.171.136 byte (6,2 MB)
+  Obyra-Portable-1.0.0.zip  Versi portabel (tanpa pemasangan)   2.891.519 byte (2,9 MB)
+  SHA256SUMS.txt            Checksum SHA-256 kedua berkas
+  PANDUAN.txt               Berkas yang sedang kamu baca
+
+
+KEBUTUHAN
+---------
+  - Windows 10 atau Windows 11, 64-bit.
+  - Microsoft Edge WebView2 Runtime. Windows 11 biasanya sudah menyertakannya.
+    Jika belum ada, pasang gratis dari situs resmi Microsoft.
+  - Ruang disk sekitar 10 MB.
+
+
+CARA 1 - INSTALLER SISTEM (DISARANKAN)
+--------------------------------------
+Installer memasang Obyra untuk semua pengguna komputer ini.
+
+  1. Klik dua kali Obyra-Setup-1.0.0.exe.
+  2. Setujui permintaan izin Administrator (Windows akan menampilkan dialog UAC).
+  3. Jendela installer berbahasa Inggris. Klik Install, lalu tunggu hingga selesai.
+  4. Obyra terpasang di C:\Program Files\Obyra (Obyra.exe dan uninstall.exe).
+     Pintasan dibuat di Desktop dan Start Menu, dan Obyra terdaftar di
+     Settings > Apps > Installed apps.
+  5. Setelah selesai, Obyra dijalankan. Wizard penyiapan 6 langkah tampil dalam
+     bahasa Inggris; di langkah pertama pilih Bahasa Indonesia, lalu atur
+     tampilan, mesin pencari, dan privasi sesuai selera.
+
+  Opsi command line installer (dari bantuan resmi Obyra-setup.exe):
+    /S              Pemasangan tanpa jendela (silent)
+    /D=<folder>     Folder pemasangan lain
+    /UNINSTALL      Menghapus pemasangan
+    /PURGE          Ikut menghapus data pengguna saat uninstall
+    /NOLAUNCH       Jangan jalankan Obyra setelah pemasangan
+
+  Catatan: /D=<folder> harus ditulis paling akhir dan tanpa tanda kutip.
+
+
+CARA 2 - VERSI PORTABEL
+-----------------------
+  1. Ekstrak Obyra-Portable-1.0.0.zip ke folder pilihanmu. Di dalamnya ada
+     folder Obyra berisi Obyra.exe dan README.md.
+  2. Buka folder hasil ekstrak, lalu jalankan Obyra.exe.
+  3. Tidak ada yang dipasang dan tidak ada pintasan yang dibuat. Wizard
+     penyiapan tetap tampil saat Obyra pertama kali dijalankan.
+  4. Jangan menjalankan Obyra.exe langsung dari dalam berkas zip; ekstrak dulu.
+
+  Pengaturan, bookmark, riwayat, dan profil tetap disimpan di folder pengguna
+  Windows: %LOCALAPPDATA%\Obyra
+
+
+MENGHAPUS OBYRA
+---------------
+  Installer sistem:
+    Buka Settings > Apps > Installed apps > Obyra > Uninstall,
+    atau jalankan C:\Program Files\Obyra\uninstall.exe
+    (bisa juga: uninstall.exe /UNINSTALL).
+    Tambahkan /PURGE untuk sekaligus menghapus data di %LOCALAPPDATA%\Obyra.
+
+  Versi portabel:
+    Hapus folder hasil ekstrak. Data di %LOCALAPPDATA%\Obyra (jika ada) dapat
+    dihapus manual kapan saja.
+
+  Menghapus data pengguna tidak wajib; tanpa itu, pengaturan dan bookmark tetap
+  tersimpan bila kamu memasang Obyra lagi nanti.
+
+
+MEMERIKSA KEUTUHAN BERKAS (OPSIONAL)
+------------------------------------
+Jalankan di PowerShell dari folder ini:
+
+  Get-FileHash .\Obyra-Setup-1.0.0.exe -Algorithm SHA256
+  Get-FileHash .\Obyra-Portable-1.0.0.zip -Algorithm SHA256
+
+Atau di Command Prompt:
+
+  certutil -hashfile Obyra-Setup-1.0.0.exe SHA256
+  certutil -hashfile Obyra-Portable-1.0.0.zip SHA256
+
+Bandingkan hasilnya dengan SHA256SUMS.txt:
+
+  7cd2c096ec10d34cefe17f4c3dcb474a3da9d0ab448d9c9de48a80aca224c42f  Obyra-Setup-1.0.0.exe
+  1d4972370dbb9535b5213c66a221a8760aa6195ef03c46f9dbe8073a5c60ab91  Obyra-Portable-1.0.0.zip
+
+
+AKTIVASI ULANG WIZARD & BANTUAN SINGKAT
+---------------------------------------
+  Membuka wizard penyiapan lagi (mengubah pengaturan yang sudah tersimpan):
+    "C:\Program Files\Obyra\Obyra.exe" --setup
+    (atau pada versi portabel: .\Obyra\Obyra.exe --setup)
+
+  Pintasan keyboard penting:
+    Ctrl+T  tab baru            Ctrl+W  tutup tab aktif
+    Ctrl+L  fokus address bar   Ctrl+R  muat ulang halaman
+    Ctrl+Tab / Ctrl+Shift+Tab   tab berikutnya / sebelumnya
+    Ctrl+1 ... Ctrl+8           pindah ke tab ke-n
+    Ctrl+9                      pindah ke tab terakhir
+    Alt+Left / Alt+Right        kembali / maju
+    Alt+Home                    buka start page
+
+  Jika muncul pesan "Obyra tidak dapat memulai mesin WebView2", pasang
+  Microsoft Edge WebView2 Runtime lalu jalankan Obyra kembali.
+
+
+PRIVASI
+-------
+  Obyra tidak memerlukan akun. Bookmark, riwayat, pengaturan, dan daftar unduhan
+  disimpan di komputer ini (%LOCALAPPDATA%\Obyra). Obyra tidak memiliki server
+  akun atau analitik. Situs web yang kamu kunjungi tentu tetap terhubung ke
+  internet seperti biasa, dan Obyra menyediakan pemblokir iklan & pelacak,
+  paksa HTTPS, serta DNS-over-HTTPS opsional di Pengaturan.
+
+  Obyra 1.0.0 - dibuat oleh J&J.

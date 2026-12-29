@@ -1,0 +1,2 @@
+7cd2c096ec10d34cefe17f4c3dcb474a3da9d0ab448d9c9de48a80aca224c42f  Obyra-Setup-1.0.0.exe
+1d4972370dbb9535b5213c66a221a8760aa6195ef03c46f9dbe8073a5c60ab91  Obyra-Portable-1.0.0.zip
