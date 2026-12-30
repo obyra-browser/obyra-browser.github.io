@@ -360,7 +360,7 @@
     if (!toast) return;
     const isPortable = detail.kind === "portable";
     const file = detail.file || (isPortable ? "Obyra-Portable-1.0.0.zip" : "Obyra-Setup-1.0.0.exe");
-    const size = detail.size || (isPortable ? "2,9 MB" : "6,2 MB");
+    const size = detail.size || (isPortable ? "2,9 MB" : "6,3 MB");
     if (toastTitle) toastTitle.textContent = isPortable ? "Mengunduh versi portabel" : "Mengunduh installer Obyra";
     if (toastText) toastText.textContent = file + " · " + size + " — jika browser bertanya, pilih Simpan.";
     toast.classList.add("is-visible");
