@@ -5,8 +5,8 @@ Situs unduhan: buka index.html di folder proyek ini.
 
 ISI FOLDER INI
 --------------
-  Obyra-Setup-1.0.0.exe     Installer sistem (semua pengguna)   6.171.136 byte (6,2 MB)
-  Obyra-Portable-1.0.0.zip  Versi portabel (tanpa pemasangan)   2.891.519 byte (2,9 MB)
+  Obyra-Setup-1.0.0.exe     Installer sistem (semua pengguna)   6.289.920 byte (6,3 MB)
+  Obyra-Portable-1.0.0.zip  Versi portabel (tanpa pemasangan)   2.941.338 byte (2,9 MB)
   SHA256SUMS.txt            Checksum SHA-256 kedua berkas
   PANDUAN.txt               Berkas yang sedang kamu baca
 
@@ -86,8 +86,8 @@ Atau di Command Prompt:
 
 Bandingkan hasilnya dengan SHA256SUMS.txt:
 
-  7cd2c096ec10d34cefe17f4c3dcb474a3da9d0ab448d9c9de48a80aca224c42f  Obyra-Setup-1.0.0.exe
-  1d4972370dbb9535b5213c66a221a8760aa6195ef03c46f9dbe8073a5c60ab91  Obyra-Portable-1.0.0.zip
+  1d7f818b3fe0a63f8c3687cbb70e9bc2c13d37abdf2f1134da5879bb48207559  Obyra-Setup-1.0.0.exe
+  dfeb4ac4ef996d20b5aba9518ecb88ca4f2e8c56b0260e973ac346e256b61e9e  Obyra-Portable-1.0.0.zip
 
 
 AKTIVASI ULANG WIZARD & BANTUAN SINGKAT
