@@ -37,8 +37,8 @@ obyra-website/
 │     ├─ obyra-start.jpg          Tangkapan layar asli Obyra (1920×1032) untuk hero
 │     └─ wallpapers/              8 wallpaper bawaan + thumbs/ (420×236) untuk galeri tema
 └─ downloads/
-   ├─ Obyra-Setup-1.0.0.exe       Installer sistem (6.171.136 byte)
-   ├─ Obyra-Portable-1.0.0.zip    Versi portabel (2.891.519 byte)
+   ├─ Obyra-Setup-1.0.0.exe       Installer sistem (6.289.920 byte)
+   ├─ Obyra-Portable-1.0.0.zip    Versi portabel (2.941.338 byte)
    ├─ SHA256SUMS.txt              Checksum SHA-256
    └─ PANDUAN.txt                 Panduan singkat pemasangan
 ```
@@ -83,7 +83,7 @@ Catatan: situs lama di `C:\Users\JONGJAVA\Documents\Default Project\Obyra` tidak
      ForEach-Object { "{0}  {1}" -f $_.Hash.ToLower(), (Split-Path $_.Path -Leaf) }
    ```
 
-3. Perbarui tautan, ukuran (`data-file`, `data-size`, teks ukuran), nomor versi, tanggal rilis, dan checksum di `index.html`. Cari `1.0.0`, `6,2 MB`, `2,9 MB`, dan hash `7cd2c096…`.
+3. Perbarui tautan, ukuran (`data-file`, `data-size`, teks ukuran), nomor versi, tanggal rilis, dan checksum di `index.html`. Cari `1.0.0`, `6,3 MB`, `2,9 MB`, dan hash `1d7f818b…`.
 4. Perbarui `downloads/PANDUAN.txt` dan `README.md` bila perlu.
 5. Jika ingin membangun ulang `Obyra-Portable-<versi>.zip` dari build:
 
