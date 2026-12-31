@@ -1,6 +1,6 @@
 # Situs Unduhan Obyra
 
-Situs unduhan resmi berbahasa Indonesia untuk **Obyra 1.0.0**, browser desktop Windows (C++ native + Edge WebView2). Dibangun dari nol sebagai situs statis: tanpa framework, tanpa build step, tanpa permintaan jaringan eksternal. Semua font, gambar, dan berkas unduhan tersimpan lokal di folder ini.
+Situs unduhan resmi berbahasa Indonesia untuk **Obyra 1.0.1**, browser desktop Windows (C++ native + Edge WebView2). Dibangun dari nol sebagai situs statis: tanpa framework, tanpa build step, tanpa permintaan jaringan eksternal. Semua font, gambar, dan berkas unduhan tersimpan lokal di folder ini.
 
 ## Menjalankan
 
@@ -37,8 +37,8 @@ obyra-website/
 │     ├─ obyra-start.jpg          Tangkapan layar asli Obyra (1920×1032) untuk hero
 │     └─ wallpapers/              8 wallpaper bawaan + thumbs/ (420×236) untuk galeri tema
 └─ downloads/
-   ├─ Obyra-Setup-1.0.0.exe       Installer sistem (6.289.920 byte)
-   ├─ Obyra-Portable-1.0.0.zip    Versi portabel (2.941.338 byte)
+   ├─ Obyra-Setup-1.0.1.exe       Installer sistem (6.515.200 byte)
+   ├─ Obyra-Portable-1.0.1.zip    Versi portabel (3.034.522 byte)
    ├─ SHA256SUMS.txt              Checksum SHA-256
    └─ PANDUAN.txt                 Panduan singkat pemasangan
 ```
@@ -48,9 +48,9 @@ obyra-website/
 | Bagian | ID | Isi |
 | --- | --- | --- |
 | Hero | `#top` | Judul, CTA unduh, tangkapan layar asli, kartu melayang |
-| Fitur | `#fitur` | Bento: hibernasi tab (demo interaktif), pemblokir iklan, start page, privasi, tema, plus 6 fitur tambahan |
+| Fitur | `#fitur` | Bento: hibernasi tab (demo interaktif), pemblokir iklan, start page, privasi, tema, plus 9 fitur tambahan |
 | Tampilan | `#tampilan` | Studio tema interaktif: 8 wallpaper, 6 aksen, mode Gelap/Terang/Sistem, jam langsung |
-| Kendali | `#kendali` | 5 tab pengaturan: Tampilan, Privasi, Ekstensi, Performa, Pencarian & DNS |
+| Kendali | `#kendali` | 6 tab pengaturan: Privasi, Keamanan, Performa, Ekstensi, Pencarian & bahasa, DNS |
 | Unduhan | `#unduh` | Dua tombol unduh, spesifikasi rilis, checksum + tombol salin, langkah pemasangan |
 | FAQ | `#faq` | 7 pertanyaan, akordeon `<details>` (hanya satu terbuka) |
 | Footer | — | Tautan cepat, wordmark OBYRA SVG bergradasi, tahun otomatis |
@@ -61,17 +61,27 @@ Navigasi header menyorot bagian yang sedang dibaca; di layar ≤1080 px navigasi
 
 Sumber kebenaran: `D:\dev\browser\README.md` dan kode sumber di `D:\dev\browser\src`. Ringkasnya:
 
-- Obyra 1.0.0, Windows 10/11 64-bit, C++20 Win32 + Microsoft Edge WebView2, dibuat oleh J&J.
-- Maksimal 24 tab; tab non-aktif dihibernasi otomatis (`TrySuspend`) kecuali YouTube; batas memori opsional di Pengaturan → Performa.
-- Pemblokir iklan & pelacak (termasuk iklan YouTube), paksa koneksi HTTPS, hapus data saat keluar.
+- Obyra 1.0.1, Windows 10/11 64-bit, C++20 Win32 + Microsoft Edge WebView2, dibuat oleh J&J.
+- Maksimal 24 tab; tab non-aktif dihibernasi otomatis (`TrySuspend`) kecuali YouTube dan tab yang sedang memutar audio (video, musik, panggilan, WebAudio); batas memori opsional di Pengaturan → Performa.
+- Kelola tab: seret tab untuk mengubah urutan (indikator garis saat menyeret, dikelompokkan antara tab bersemat dan normal), klik kanan tab untuk Tab Baru, Muat Ulang, Duplikat Tab, Sematkan/Lepas Sematan Tab, Bisukan/Aktifkan Suara Tab, Tutup Tab, dan Tutup Tab Lain. Tab bersemat tampil ikon saja (52 DIP) di kiri; tab bisu menampilkan ikon pengeras suara bergaris. Status semat dan bisu disimpan di `session.txt` (`pin=1`, `mute=1`) dan dipulihkan setelah restart.
+- Pemblokir iklan & pelacak (termasuk iklan YouTube): aturan bawaan + daftar filter EasyList, EasyPrivacy, dan uBlock Origin yang di-cache di `%LOCALAPPDATA%\Obyra\AdBlock` dan diperbarui tiap >24 jam; paksa koneksi HTTPS, hapus data saat keluar.
+- Dialog Pengaturan memiliki 9 kategori: Tampilan, Pencarian, Bahasa, Privasi, Keamanan, Ekstensi, Performa, Unduhan, DNS; perubahan langsung diterapkan dan disimpan ke `settings.ini`.
+- Keamanan (Pengaturan → Keamanan): Safe Browsing tiga mode (Perlindungan ditingkatkan, Perlindungan standar, Nonaktif) memakai daftar ancaman lokal dari Phishing Army, OpenPhish, dan URLhaus yang di-cache 24 jam di `%LOCALAPPDATA%\Obyra\SafeBrowsing\threat_hosts.txt`; ini bukan Google Safe Browsing. Koneksi aman mengupgrade `http://` ke `https://` untuk situs publik atau termasuk situs lokal/privat; peringatan sandi bocor memakai HIBP k-anonymity (hanya 5 karakter awal hash SHA-1 yang dikirim), ditambah pemeriksaan reputasi unduhan bawaan WebView2.
+- Tab privat / Rahasia (`Ctrl+Shift+N`): profil InPrivate terpisah, tidak dicatat di riwayat, sesi, cache favicon, atau izin situs; ditandai ikon topi dan awalan judul "Rahasia — ".
+- Pemulihan sesi otomatis (`session.txt`, termasuk status semat/bisu) dan buka kembali tab tertutup (`Ctrl+Shift+T`, maks. 10 tab).
+- Bookmark: impor/ekspor format Netscape Bookmark File (HTML) lewat menu ⋮ → Impor Bookmark... / Ekspor Bookmark...; impor menggabungkan bookmark tanpa menduplikasi URL (tanpa peka huruf besar/kecil), hanya http/https.
+- Browser default: Obyra mendaftarkan pilihan browser di HKCU (`ObyraHTML`, `Obyra\Capabilities`, `RegisteredApplications\Obyra`); menu ⋮ → Jadikan Obyra Browser Default membuka Settings > Default apps Windows untuk dikonfirmasi pengguna.
+- Cari di halaman (`Ctrl+F`, penghitung `aktif/total`, `Enter`/`Shift+Enter`, `Esc` menutup), zoom per tab (`Ctrl++`/`Ctrl+-`/`Ctrl+0`, 25%–500%), cetak (`Ctrl+P`, pratinjau WebView2).
+- Izin situs (kamera, mikrofon, lokasi, notifikasi, dll.): dialog Izinkan/Blokir, keputusan diingat per host + jenis izin di `permissions.txt` (tidak untuk tab privat).
+- Satu instance per folder konfigurasi: menjalankan Obyra lagi meneruskan URL ke jendela yang sudah terbuka.
 - 8 wallpaper bawaan + wallpaper kustom, 6 aksen (Violet, Biru, Zamrud, Oranye, Mawar, Grafit), mode Gelap/Terang/Sistem.
 - 6 mesin pencari (Google, Bing, DuckDuckGo, Brave Search, Ecosia, Startpage), 12 bahasa antarmuka.
 - Ekstensi WebExtension unpacked lokal (folder berisi `manifest.json`, tidak disalin ke profil), DNS-over-HTTPS (Sistem, Cloudflare, Google, Quad9, OpenDNS, AdGuard).
-- `Obyra-Setup-1.0.0.exe`: installer sistem semua pengguna ke `C:\Program Files\Obyra`, butuh hak Administrator, jendela berbahasa Inggris, membuat pintasan Desktop + Start Menu, mendaftarkan uninstaller (`uninstall.exe`), lalu menjalankan Obyra.
+- `Obyra-Setup-1.0.1.exe`: installer sistem semua pengguna ke `C:\Program Files\Obyra`, butuh hak Administrator, jendela berbahasa Inggris, membuat pintasan Desktop + Start Menu, mendaftarkan uninstaller (`uninstall.exe`), lalu menjalankan Obyra.
 - Wizard penyiapan 6 langkah tampil saat Obyra pertama kali dijalankan; bahasa awal Inggris, bisa diganti ke Indonesia di langkah pertama.
-- Profil dan data pengguna: `%LOCALAPPDATA%\Obyra` (pengaturan `settings.ini`, `bookmarks.txt`, `history.txt`, `downloads.txt`, cache favicon, `User Data`).
+- Profil dan data pengguna: `%LOCALAPPDATA%\Obyra` (pengaturan `settings.ini`, `bookmarks.txt`, `history.txt`, `downloads.txt`, `session.txt`, `permissions.txt`, cache favicon, `User Data`).
 
-Catatan: situs lama di `C:\Users\JONGJAVA\Documents\Default Project\Obyra` tidak dipakai sebagai acuan karena mempromosikan fitur yang tidak ada di rilis 1.0.0 (Ruang, Mode Fokus, Obyra Shield).
+Catatan: situs lama di `C:\Users\JONGJAVA\Documents\Default Project\Obyra` tidak dipakai sebagai acuan karena mempromosikan fitur yang tidak ada di rilis 1.0.1 (Ruang, Mode Fokus, Obyra Shield).
 
 ## Memperbarui rilis
 
@@ -83,7 +93,7 @@ Catatan: situs lama di `C:\Users\JONGJAVA\Documents\Default Project\Obyra` tidak
      ForEach-Object { "{0}  {1}" -f $_.Hash.ToLower(), (Split-Path $_.Path -Leaf) }
    ```
 
-3. Perbarui tautan, ukuran (`data-file`, `data-size`, teks ukuran), nomor versi, tanggal rilis, dan checksum di `index.html`. Cari `1.0.0`, `6,3 MB`, `2,9 MB`, dan hash `1d7f818b…`.
+3. Perbarui tautan, ukuran (`data-file`, `data-size`, teks ukuran), nomor versi, tanggal rilis, dan checksum di `index.html`. Cari `1.0.1`, `6,5 MB`, `3,0 MB`, `6.515.200`, `3.034.522`, dan hash `29e6c2b8…` (installer) / `d34f313a…` (portabel); perbarui juga ukuran cadangan di `assets/js/main.js` (`showToast`).
 4. Perbarui `downloads/PANDUAN.txt` dan `README.md` bila perlu.
 5. Jika ingin membangun ulang `Obyra-Portable-<versi>.zip` dari build:
 
@@ -93,7 +103,7 @@ Catatan: situs lama di `C:\Users\JONGJAVA\Documents\Default Project\Obyra` tidak
    New-Item -ItemType Directory -Path "$stage\Obyra" -Force | Out-Null
    Copy-Item D:\dev\browser\build\Obyra.exe "$stage\Obyra\Obyra.exe"
    Copy-Item D:\dev\browser\build\README.md "$stage\Obyra\README.md"
-   Compress-Archive -Path "$stage\Obyra" -DestinationPath .\downloads\Obyra-Portable-1.0.0.zip -Force
+   Compress-Archive -Path "$stage\Obyra" -DestinationPath .\downloads\Obyra-Portable-1.0.1.zip -Force
    ```
 
 ## Detail teknis
@@ -117,4 +127,4 @@ Catatan: situs lama di `C:\Users\JONGJAVA\Documents\Default Project\Obyra` tidak
 
 - Aplikasi, ikon, wallpaper, dan tangkapan layar: Obyra oleh J&J (`D:\dev\browser`).
 - Font: Bricolage Grotesque, Plus Jakarta Sans, Instrument Serif (SIL Open Font License).
-- Situs: dibuat khusus untuk Obyra, 29 Desember 2026.
+- Situs: dibuat khusus untuk Obyra, 29 Desember 2026; diperbarui 31 Desember 2026 (rilis v1.0.1: halaman Keamanan, Safe Browsing lokal, dan artefak terbaru).
