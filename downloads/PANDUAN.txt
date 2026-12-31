@@ -1,12 +1,12 @@
-OBYRA 1.0.0 - PANDUAN SINGKAT
+OBYRA 1.0.1 - PANDUAN SINGKAT
 =============================
 Browser desktop untuk Windows 10/11 64-bit.
 Situs unduhan: buka index.html di folder proyek ini.
 
 ISI FOLDER INI
 --------------
-  Obyra-Setup-1.0.0.exe     Installer sistem (semua pengguna)   6.289.920 byte (6,3 MB)
-  Obyra-Portable-1.0.0.zip  Versi portabel (tanpa pemasangan)   2.941.338 byte (2,9 MB)
+  Obyra-Setup-1.0.1.exe     Installer sistem (semua pengguna)   6.515.200 byte (6,5 MB)
+  Obyra-Portable-1.0.1.zip  Versi portabel (tanpa pemasangan)   3.034.522 byte (3,0 MB)
   SHA256SUMS.txt            Checksum SHA-256 kedua berkas
   PANDUAN.txt               Berkas yang sedang kamu baca
 
@@ -23,7 +23,7 @@ CARA 1 - INSTALLER SISTEM (DISARANKAN)
 --------------------------------------
 Installer memasang Obyra untuk semua pengguna komputer ini.
 
-  1. Klik dua kali Obyra-Setup-1.0.0.exe.
+  1. Klik dua kali Obyra-Setup-1.0.1.exe.
   2. Setujui permintaan izin Administrator (Windows akan menampilkan dialog UAC).
   3. Jendela installer berbahasa Inggris. Klik Install, lalu tunggu hingga selesai.
   4. Obyra terpasang di C:\Program Files\Obyra (Obyra.exe dan uninstall.exe).
@@ -45,15 +45,15 @@ Installer memasang Obyra untuk semua pengguna komputer ini.
 
 CARA 2 - VERSI PORTABEL
 -----------------------
-  1. Ekstrak Obyra-Portable-1.0.0.zip ke folder pilihanmu. Di dalamnya ada
+  1. Ekstrak Obyra-Portable-1.0.1.zip ke folder pilihanmu. Di dalamnya ada
      folder Obyra berisi Obyra.exe dan README.md.
   2. Buka folder hasil ekstrak, lalu jalankan Obyra.exe.
   3. Tidak ada yang dipasang dan tidak ada pintasan yang dibuat. Wizard
      penyiapan tetap tampil saat Obyra pertama kali dijalankan.
   4. Jangan menjalankan Obyra.exe langsung dari dalam berkas zip; ekstrak dulu.
 
-  Pengaturan, bookmark, riwayat, dan profil tetap disimpan di folder pengguna
-  Windows: %LOCALAPPDATA%\Obyra
+  Pengaturan, bookmark, riwayat, sesi tab, izin situs, dan profil tetap
+  disimpan di folder pengguna Windows: %LOCALAPPDATA%\Obyra
 
 
 MENGHAPUS OBYRA
@@ -76,18 +76,18 @@ MEMERIKSA KEUTUHAN BERKAS (OPSIONAL)
 ------------------------------------
 Jalankan di PowerShell dari folder ini:
 
-  Get-FileHash .\Obyra-Setup-1.0.0.exe -Algorithm SHA256
-  Get-FileHash .\Obyra-Portable-1.0.0.zip -Algorithm SHA256
+  Get-FileHash .\Obyra-Setup-1.0.1.exe -Algorithm SHA256
+  Get-FileHash .\Obyra-Portable-1.0.1.zip -Algorithm SHA256
 
 Atau di Command Prompt:
 
-  certutil -hashfile Obyra-Setup-1.0.0.exe SHA256
-  certutil -hashfile Obyra-Portable-1.0.0.zip SHA256
+  certutil -hashfile Obyra-Setup-1.0.1.exe SHA256
+  certutil -hashfile Obyra-Portable-1.0.1.zip SHA256
 
 Bandingkan hasilnya dengan SHA256SUMS.txt:
 
-  1d7f818b3fe0a63f8c3687cbb70e9bc2c13d37abdf2f1134da5879bb48207559  Obyra-Setup-1.0.0.exe
-  dfeb4ac4ef996d20b5aba9518ecb88ca4f2e8c56b0260e973ac346e256b61e9e  Obyra-Portable-1.0.0.zip
+  29e6c2b8c94436ff979fda5c66da7f51c8b5fa53d258778bb17516ecd1c179c5  Obyra-Setup-1.0.1.exe
+  d34f313a2e237b1344178afe5abfc7aa677fdbf5e77e20ca358f5336561a512a  Obyra-Portable-1.0.1.zip
 
 
 AKTIVASI ULANG WIZARD & BANTUAN SINGKAT
@@ -98,12 +98,35 @@ AKTIVASI ULANG WIZARD & BANTUAN SINGKAT
 
   Pintasan keyboard penting:
     Ctrl+T  tab baru            Ctrl+W  tutup tab aktif
+    Ctrl+Shift+N                tab privat (Rahasia) baru
+    Ctrl+Shift+T                buka kembali tab terakhir yang ditutup
     Ctrl+L  fokus address bar   Ctrl+R  muat ulang halaman
+    Ctrl+F  cari di halaman     Esc     tutup bilah cari
+    Ctrl++ / Ctrl+- / Ctrl+0    perbesar / perkecil / ukuran asli
+    Ctrl+P  cetak halaman       Ctrl+D  tambah/hapus bookmark
+    Ctrl+H  riwayat             Ctrl+J  daftar unduhan
     Ctrl+Tab / Ctrl+Shift+Tab   tab berikutnya / sebelumnya
     Ctrl+1 ... Ctrl+8           pindah ke tab ke-n
     Ctrl+9                      pindah ke tab terakhir
     Alt+Left / Alt+Right        kembali / maju
     Alt+Home                    buka start page
+
+  Kelola tab:
+    - Seret tab ke kiri atau ke kanan untuk mengubah urutannya.
+    - Klik kanan tab untuk membuka menu Tab Baru, Muat Ulang, Duplikat Tab,
+      Sematkan Tab / Lepas Sematan Tab, Bisukan Tab / Aktifkan Suara Tab,
+      Tutup Tab, dan Tutup Tab Lain.
+    - Tab bersemat tampil ringkas sebagai ikon di sisi kiri tab strip; tab
+      yang dibisukan menampilkan ikon pengeras suara bergaris. Status semat
+      dan bisu ikut dipulihkan saat Obyra dibuka kembali.
+
+  Bookmark & browser default:
+    - Menu (titik tiga) > Impor Bookmark... / Ekspor Bookmark... memakai
+      format Netscape Bookmark File (HTML) yang kompatibel dengan Chrome,
+      Edge, dan Firefox. Impor menggabungkan bookmark tanpa menduplikasi URL.
+    - Menu (titik tiga) > Jadikan Obyra Browser Default mendaftarkan Obyra
+      sebagai pilihan browser lalu membuka Settings > Default apps Windows;
+      pilih Obyra di sana untuk menetapkannya sebagai browser default.
 
   Jika muncul pesan "Obyra tidak dapat memulai mesin WebView2", pasang
   Microsoft Edge WebView2 Runtime lalu jalankan Obyra kembali.
@@ -111,10 +134,21 @@ AKTIVASI ULANG WIZARD & BANTUAN SINGKAT
 
 PRIVASI
 -------
-  Obyra tidak memerlukan akun. Bookmark, riwayat, pengaturan, dan daftar unduhan
-  disimpan di komputer ini (%LOCALAPPDATA%\Obyra). Obyra tidak memiliki server
-  akun atau analitik. Situs web yang kamu kunjungi tentu tetap terhubung ke
-  internet seperti biasa, dan Obyra menyediakan pemblokir iklan & pelacak,
-  paksa HTTPS, serta DNS-over-HTTPS opsional di Pengaturan.
+  Obyra tidak memerlukan akun. Bookmark, riwayat, pengaturan, sesi tab, izin
+  situs, dan daftar unduhan disimpan di komputer ini (%LOCALAPPDATA%\Obyra).
+  Obyra tidak memiliki server akun atau analitik. Situs web yang kamu kunjungi
+  tentu tetap terhubung ke internet seperti biasa, dan Obyra menyediakan
+  pemblokir iklan & pelacak (aturan bawaan + daftar filter EasyList,
+  EasyPrivacy, dan uBlock Origin), paksa HTTPS, serta DNS-over-HTTPS opsional
+  di Pengaturan. Gunakan tab privat (Ctrl+Shift+N) bila ingin riwayat, sesi, dan
+  izin situs kunjungan itu tidak dicatat.
 
-  Obyra 1.0.0 - dibuat oleh J&J.
+  Di Pengaturan > Keamanan, Safe Browsing memeriksa situs terhadap daftar
+  ancaman lokal dari Phishing Army, OpenPhish, dan URLhaus yang diperbarui tiap
+  24 jam. Pilih Perlindungan ditingkatkan (blokir tanpa opsi lanjut),
+  Perlindungan standar (peringatan dengan opsi lanjut), atau Nonaktif. Ini
+  bukan Google Safe Browsing. Koneksi aman mengupgrade http:// ke https://
+  (opsional termasuk situs lokal/privat), dan peringatan sandi bocor memakai
+  HIBP k-anonymity: hanya 5 karakter awal hash SHA-1 yang dikirim.
+
+  Obyra 1.0.1 - dibuat oleh J&J.
